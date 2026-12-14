@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IJV Agency × Acuity RF Solutions — Propuesta</title>
+<style>
+:root{--ijv:#0b1f4b;--ijv2:#0a1330;--ac:#3d85c6;--ink:#231F20;--mut:#5d6675;--bg:#f4f6fb;--line:#dbe1ee;--ok:#1f8a5b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--ijv2)}
+.deck{position:relative;height:100%}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:56px 84px 72px;background:#fff}
+.slide.on{display:flex}
+.slide.dark{background:linear-gradient(135deg,var(--ijv) 0%,var(--ijv2) 100%);color:#fff}
+.bar{position:absolute;left:0;top:0;width:100%;height:6px;background:linear-gradient(90deg,var(--ijv) 0 60%,var(--ac) 60% 100%)}
+.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:14px}
+h1{font-size:54px;line-height:1.08;font-weight:700;letter-spacing:-.02em}
+h2{font-size:36px;line-height:1.15;font-weight:700;color:var(--ijv);letter-spacing:-.01em;margin-bottom:28px}
+.dark h2{color:#fff}
+p.lead{font-size:20px;line-height:1.5;color:var(--mut);max-width:900px}
+.dark p.lead{color:#c9d3ea}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--line);border-radius:10px;padding:22px 24px;background:#fff}
+.card h3{font-size:19px;color:var(--ijv);margin-bottom:8px}
+.card p,.card li{font-size:16px;line-height:1.5;color:#3a4150}
+.card ul{padding-left:18px}
+.card.hl{border:2px solid var(--ac);background:#f2f8fd}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ac);color:#fff;border-radius:4px;padding:3px 8px;margin-bottom:10px}
+.num{font-size:15px;font-weight:700;color:var(--ac);margin-bottom:6px}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:8px}
+.step{flex:1;border:1px solid var(--line);border-left:none;padding:20px 16px;background:#fff;position:relative}
+.step:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px}
+.step:last-child{border-radius:0 10px 10px 0;background:var(--ijv);color:#fff}
+.step b{display:block;font-size:13px;color:var(--ac);margin-bottom:6px;letter-spacing:.08em}
+.step:last-child b{color:#9ec9ee}
+.step span{font-size:16px;line-height:1.35;font-weight:600}
+.step small{display:block;margin-top:8px;font-size:13px;color:var(--mut);line-height:1.35;font-weight:400}
+.step:last-child small{color:#c9d3ea}
+.step:not(:last-child):after{content:"";position:absolute;right:-9px;top:50%;margin-top:-9px;width:18px;height:18px;background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg);z-index:2}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 12px;text-align:left;font-size:15px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+td.k{font-weight:600;color:var(--ijv)}
+.price{font-size:44px;font-weight:700;color:var(--ijv);letter-spacing:-.02em}
+.price small{font-size:16px;color:var(--mut);font-weight:500}
+.mut{color:var(--mut)}
+.big{font-size:26px;font-weight:600;line-height:1.35}
+.foot{position:absolute;left:84px;right:84px;bottom:24px;display:flex;justify-content:space-between;font-size:12px;color:#8a93a5}
+.dark .foot{color:#8fa0c6}
+.pager{position:fixed;bottom:12px;right:20px;font-size:12px;color:#8a93a5;z-index:9}
+.nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:8px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:6px;width:34px;height:26px;cursor:pointer;color:var(--ijv)}
+/* Borrador: para quitar el aviso y las marcas, borra la clase "borrador" y el div #aviso-borrador */
+.borrador{outline:2px dashed #e0a100;outline-offset:3px;background-image:repeating-linear-gradient(135deg,rgba(224,161,0,.07) 0 8px,transparent 8px 16px)}
+#aviso-borrador{position:fixed;top:14px;right:20px;z-index:10;background:#fff7e0;border:1px solid #e0a100;color:#7a5a00;font-size:12px;border-radius:6px;padding:5px 10px}
+a{color:var(--ac)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:14px;margin:0 6px 6px 0;color:var(--ijv)}
+.logos{display:flex;gap:18px;align-items:center;margin-bottom:40px;font-weight:700;font-size:18px}
+.logos .x{color:#8fa0c6}
+.logo-ijv{letter-spacing:.2em}
+.logo-ac{color:#9ec9ee}
+</style>
+</head>
+<body>
+<div id="aviso-borrador">Borrador — pendiente de aprobación</div>
+<div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide dark on"><div class="bar"></div>
+  <div class="logos"><span class="logo-ijv">IJV AGENCY</span><span class="x">×</span><span class="logo-ac">ACUITY RF SOLUTIONS</span></div>
+  <div class="kick" style="color:#9ec9ee">Propuesta para Álvaro J. Ruiz · 14 de diciembre de 2026</div>
+  <h1 style="max-width:980px">Cada lead de Meta, atendido en el primer minuto.<br>Cada oportunidad, ya filtrada en Salesforce.</h1>
+  <p class="lead" style="margin-top:28px">Un agente de IA que atiende WhatsApp y correo las 24 horas, califica a integradores y partners, nunca cotiza, y entrega a tu equipo comercial el resumen listo.</p>
+  <div class="foot"><span>IJV Agency · Lima, Perú</span><span>Confidencial</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide"><div class="bar"></div>
+  <div class="kick">El problema</div>
+  <h2>La pauta trae leads. El resto del circuito los pierde.</h2>
+  <div class="grid g2">
+    <div class="card"><div class="num">01</div><h3>Los leads se enfrían</h3><p>Un lead de Meta llega de noche, en fin de semana o en otra zona horaria. Quien responde primero suele quedarse con la conversación. Contactar en 5 minutos en vez de 30 multiplica por 21 la probabilidad de calificarlo (MIT / InsideSales, 15,000 leads).</p></div>
+    <div class="card"><div class="num">02</div><h3>Tus vendedores atienden a quien no es cliente</h3><p>Acuity vende a integradores y partners. Usuarios finales, curiosos y estudiantes escriben igual, y cada uno cuesta tiempo de alguien que sabe de Ekahau.</p></div>
+    <div class="card"><div class="num">03</div><h3>La oportunidad no llega a Salesforce</h3><p>Datos en chats, correos y libretas. Sin empresa, país ni necesidad técnica, el vendedor empieza de cero.</p></div>
+    <div class="card"><div class="num">04</div><h3>Nadie hace el seguimiento</h3><p>El lead que dijo “lo reviso con mi equipo” no recibe un segundo mensaje a las 24 ni a las 72 horas.</p></div>
+  </div>
+  <div class="foot"><span>IJV Agency × Acuity RF Solutions</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide"><div class="bar"></div>
+  <div class="kick">El circuito de punta a punta</div>
+  <h2>Del anuncio a la oportunidad en Salesforce, sin pasos manuales</h2>
+  <div class="flow">
+    <div class="step"><b>1 · ANUNCIO</b><span>Meta Ads</span><small>Hacia WhatsApp o correo</small></div>
+    <div class="step"><b>2 · RESPUESTA</b><span>En el primer minuto, 24/7</span><small>Español o inglés</small></div>
+    <div class="step"><b>3 · CALIFICACIÓN</b><span>Empresa, país, necesidad técnica</span><small>¿Integrador o partner?</small></div>
+    <div class="step"><b>4 · DERIVACIÓN</b><span>Resumen al ejecutivo del país</span><small>Alerta inmediata</small></div>
+    <div class="step"><b>5 · SEGUIMIENTO</b><span>A las 24 h y a las 72 h</span><small>Máximo 3 toques</small></div>
+    <div class="step"><b>6 · SALESFORCE</b><span>Lead calificado cargado</span><small>Con resumen y fuente</small></div>
+  </div>
+  <p class="lead" style="margin-top:36px">El agente no reemplaza a tu equipo: le quita lo repetitivo y le entrega lo que ya vale la pena atender.</p>
+  <div class="foot"><span>IJV Agency × Acuity RF Solutions</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide"><div class="bar"></div>
+  <div class="kick">Reglas del agente</div>
+  <h2>Reglas escritas, ajustables por Acuity</h2>
+  <div class="grid g2">
+    <div class="card hl"><span class="tag">Regla de oro</span><h3>Nunca cotiza</h3><p>No da precios, descuentos ni disponibilidad. Son productos técnicos de ticket alto: quien está calificado pasa al equipo comercial con el resumen listo.</p></div>
+    <div class="card"><h3>Atención 24/7 y fuera de horario</h3><p>Responde en el primer minuto, también de noche y fines de semana, en el idioma del cliente.</p></div>
+    <div class="card"><h3>Calificación B2B</h3><p>Pregunta de a una cosa por mensaje: empresa, país, tipo de proyecto, rol y si es integrador o partner. Puntaje A / B / C con una regla que tú defines.</p></div>
+    <div class="card"><h3>Derivación con resumen</h3><p>El ejecutivo del país recibe quién es, qué necesita y qué se habló. No tiene que releer el chat.</p></div>
+    <div class="card"><h3>Seguimiento con tope</h3><p>A las 24 y a las 72 horas, con baja amable. Máximo tres toques: cuidamos la reputación de tu número de WhatsApp.</p></div>
+    <div class="card"><h3>Habla de lo que sabe</h3><p>Responde solo con el material que Acuity le entrega. Si no sabe, lo dice y escala a una persona.</p></div>
+  </div>
+  <div class="foot"><span>IJV Agency × Acuity RF Solutions</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide"><div class="bar"></div>
+  <div class="kick">Integración con Salesforce</div>
+  <h2>No construimos un CRM. Tu equipo sigue trabajando en Salesforce.</h2>
+  <div class="grid g2" style="align-items:start">
+    <div>
+      <div class="card" style="margin-bottom:18px"><h3>Qué hace el agente</h3><ul><li>Crea o actualiza el Lead (sin duplicar) con una tarea de seguimiento para el vendedor</li><li>Llena los campos calificados: empresa, país, necesidad, rol, puntaje</li><li>Guarda fuente y campaña de origen</li><li>Adjunta el resumen y la transcripción; tu vendedor lo convierte en cuenta y oportunidad al validarlo</li></ul></div>
+      <div class="card"><h3>Cómo se conecta</h3><p>Con un usuario de integración y autenticación segura (sin compartir contraseñas). Requiere que tu edición de Salesforce tenga la API habilitada. Primero en sandbox, después en producción.</p></div>
+    </div>
+    <div class="card hl"><span class="tag">Para el vendedor</span><h3>Lo que ve en Salesforce</h3>
+      <p><b>Lead calificado A · México</b> (con tarea de seguimiento)<br>Integrador Wi-Fi, 40 empleados. Proyecto: auditoría predictiva para un hospital, 3 sedes. Necesita licencia Ekahau Pro y un kit de survey. Quiere hablar esta semana.</p>
+      <p class="mut" style="margin-top:14px">Ejemplo ilustrativo, no es un lead real. El alcance exacto depende de tu edición de Salesforce y se cierra en el kickoff.</p></div>
+  </div>
+  <div class="foot"><span>IJV Agency × Acuity RF Solutions</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide"><div class="bar"></div>
+  <div class="kick">Cómo se ve</div>
+  <h2>Tres vistas para recorrer en vivo</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">/whatsapp</div><h3>El simulador de WhatsApp</h3><p>Una conversación real con el agente adaptado a Acuity: calificación, derivación y cierre sin cotizar.</p><p style="margin-top:12px"><a href="https://acuityrf-demo.vercel.app/whatsapp" target="_blank">acuityrf-demo.vercel.app/whatsapp</a></p></div>
+    <div class="card"><div class="num">/crm</div><h3>La oportunidad ya cargada</h3><p>Cómo llega el lead calificado a tu equipo: resumen, campos y puntaje.</p><p style="margin-top:12px"><a href="https://acuityrf-demo.vercel.app/crm" target="_blank">acuityrf-demo.vercel.app/crm</a></p></div>
+    <div class="card"><div class="num">/circuito</div><h3>El circuito completo</h3><p>Del anuncio a Salesforce, paso a paso.</p><p style="margin-top:12px"><a href="https://acuityrf-demo.vercel.app/circuito" target="_blank">acuityrf-demo.vercel.app/circuito</a></p></div>
+  </div>
+  <p class="lead" style="margin-top:30px">Es una simulación con datos de ejemplo. En producción el agente trabaja sobre tu número de WhatsApp, tu correo y tu Salesforce.</p>
+  <div class="foot"><span>IJV Agency × Acuity RF Solutions</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide"><div class="bar"></div>
+  <div class="kick">Plan de implementación</div>
+  <h2>En producción en 4 semanas desde los accesos</h2>
+  <div class="grid g4">
+    <div class="card"><div class="num">SEMANA 1</div><h3>Arranque</h3><ul><li>Kickoff de 60 min</li><li>Accesos y número de WhatsApp</li><li>Catálogo, FAQ y reglas de calificación</li><li>Campos de Salesforce</li></ul></div>
+    <div class="card"><div class="num">SEMANA 2</div><h3>Construcción</h3><ul><li>Agente en español e inglés</li><li>Integración en sandbox de Salesforce</li><li>Plantillas de seguimiento a Meta</li></ul></div>
+    <div class="card"><div class="num">SEMANA 3</div><h3>Pruebas</h3><ul><li>30–40 conversaciones de prueba</li><li>Casos de usuario final y de pedido de precio</li><li>Alta del WhatsApp real</li></ul></div>
+    <div class="card hl"><div class="num">SEMANA 4</div><h3>Salida controlada</h3><ul><li>Primeros leads reales</li><li>Vigilancia diaria y ajustes</li><li>Primer reporte</li></ul></div>
+  </div>
+  <p class="lead" style="margin-top:26px;font-size:16px">Depende de que Acuity entregue los accesos a tiempo y de la aprobación de plantillas por Meta, que no controlamos. Es una meta de trabajo, no una garantía de fecha.</p>
+  <div class="foot"><span>IJV Agency × Acuity RF Solutions</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide"><div class="bar"></div>
+  <div class="kick">Alcance</div>
+  <h2>Qué incluye y qué no</h2>
+  <div class="grid g2">
+    <div class="card hl"><h3>Incluye</h3><ul>
+      <li>WhatsApp + correo (+ web como opcional)</li>
+      <li>Agente en español e inglés con el material de Acuity</li>
+      <li>Calificación B2B y derivación con resumen</li>
+      <li>Seguimientos a 24 y 72 horas</li>
+      <li>Integración con Salesforce</li>
+      <li>Reporte quincenal y vista de métricas</li>
+      <li>Monitoreo y ajustes mensuales</li></ul></div>
+    <div class="card"><h3>No incluye</h3><ul>
+      <li>Cotizar, dar precios o confirmar disponibilidad (por diseño)</li>
+      <li>Un CRM nuevo ni licencias de Salesforce</li>
+      <li>Gestión de campañas ni creativos</li>
+      <li>Llamadas de voz</li>
+      <li>Costos de Meta (se pagan directo, ver siguiente página)</li>
+      <li>Promesa de ventas o de una cifra de conversión</li></ul></div>
+  </div>
+  <p class="lead" style="margin-top:22px;font-size:16px">Lo que pedimos de tu lado: número de WhatsApp y acceso al portafolio de Meta, un administrador de Salesforce, un buzón de correo, el material técnico y una persona de contacto 30 minutos a la semana durante el primer mes.</p>
+  <div class="foot"><span>IJV Agency × Acuity RF Solutions</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide"><div class="bar"></div>
+  <div class="kick">Inversión · USD</div>
+  <h2>Tres opciones. Recomendamos la del centro.</h2>
+  <div class="grid g3 borrador" style="padding:14px">
+    <div class="card"><h3>A · Arranque</h3><div class="price">US$ 590<small> / mes</small></div>
+      <ul style="margin-top:12px"><li>WhatsApp + correo, ES / EN</li><li>1,000 conversaciones incluidas</li><li>Derivación por correo con resumen</li><li><b>Sin</b> integración con Salesforce</li><li>Setup único: US$ 490</li></ul></div>
+    <div class="card hl"><span class="tag">Recomendada</span><h3>B · Conectado</h3><div class="price">US$ 890<small> / mes</small></div>
+      <ul style="margin-top:12px"><li>WhatsApp + correo + web, ES / EN</li><li>2,500 conversaciones incluidas</li><li>Seguimientos 24 / 72 h</li><li><b>Salesforce:</b> Lead calificado + tarea</li><li>Reporte quincenal · soporte por WhatsApp</li><li>Setup: US$ 890 · Integración Salesforce: US$ 990 (única vez)</li></ul></div>
+    <div class="card"><h3>C · Escala</h3><div class="price">US$ 1,690<small> / mes</small></div>
+      <ul style="margin-top:12px"><li>Todos los canales, hasta 3 idiomas</li><li>6,000 conversaciones incluidas</li><li>Asignación por país y ejecutivo</li><li>Sesión mensual de revisión</li><li>Setup: US$ 1,490 · Integración: US$ 1,490</li></ul></div>
+  </div>
+  <p class="lead borrador" style="margin-top:18px;font-size:15px;padding:6px 10px">Permanencia de 6 meses. Setup condonable al 50 % con 6 meses y al 100 % con 12. Excedente por conversación: US$ 0.35 / 0.30 / 0.25. Pago anual: 2 meses sin costo. Impuestos: a confirmar según la entidad que factura.</p>
+  <div class="foot"><span>IJV Agency × Acuity RF Solutions</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide"><div class="bar"></div>
+  <div class="kick">Qué tendría que pasar para que se pague solo</div>
+  <h2>Un punto de equilibrio, no una promesa</h2>
+  <div class="grid g2" style="align-items:start">
+    <div class="card borrador"><h3>La cuenta (opción B)</h3>
+      <table>
+        <tr><td class="k">Costo mensual</td><td>US$ 890 + Meta (≈ US$ 25–55)</td></tr>
+        <tr><td class="k">Un kit de survey</td><td>US$ 2,595 de venta</td></tr>
+        <tr><td class="k">Margen bruto 15 % / 25 %</td><td>US$ 389 / US$ 649</td></tr>
+        <tr><td class="k">Kits extra por mes para cubrir el costo</td><td><b>≈ 2.4 / 1.4</b></td></tr>
+        <tr><td class="k">Con un Ekahau Connect (≈ US$ 12,000)</td><td>1 cierre cada 1–2 meses</td></tr>
+      </table>
+      <p class="mut" style="margin-top:12px;font-size:14px">Precios de la web de Acuity. El margen es un supuesto: Acuity conoce el real.</p></div>
+    <div class="card"><h3>Costos de Meta: aparte y transparentes</h3>
+      <ul><li>Cada número tiene 1,000 mensajes de servicio gratis al mes (desde el 1 de octubre de 2026).</li>
+      <li>La ventana que abre un anuncio a WhatsApp es gratis (hasta 7 días).</li>
+      <li>Tarifas de México por mensaje: servicio US$ 0.0085, marketing US$ 0.0397.</li>
+      <li>Para este volumen estimamos entre US$ 25 y US$ 55 al mes.</li></ul>
+      <p class="mut" style="margin-top:12px;font-size:14px">Tarifas de lista de Meta, verificadas el 11-oct-2026. Meta puede cambiarlas en enero, abril, julio y octubre.</p></div>
+  </div>
+  <p class="lead" style="margin-top:20px;font-size:16px">Medimos con una línea base de 30 días: tiempo de primera respuesta, leads calificados, derivados y seguimientos.</p>
+  <div class="foot"><span>IJV Agency × Acuity RF Solutions</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide dark"><div class="bar"></div>
+  <div class="kick" style="color:#9ec9ee">Próximos pasos</div>
+  <h2>De la reunión de hoy a producción</h2>
+  <div class="grid g3">
+    <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)"><div class="num" style="color:#9ec9ee">1 · HOY</div><h3 style="color:#fff">Elegir opción y firmar</h3><p style="color:#c9d3ea">Propuesta y condiciones por escrito. Pago del primer período y del setup.</p></div>
+    <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)"><div class="num" style="color:#9ec9ee">2 · ESTA SEMANA</div><h3 style="color:#fff">Accesos</h3><p style="color:#c9d3ea">Número de WhatsApp, portafolio de Meta, administrador de Salesforce, buzón de correo y material técnico.</p></div>
+    <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)"><div class="num" style="color:#9ec9ee">3 · KICKOFF</div><h3 style="color:#fff">Empieza la semana 1</h3><p style="color:#c9d3ea">60 minutos con tu equipo comercial para cerrar reglas de calificación y campos de Salesforce.</p></div>
+  </div>
+  <p class="lead" style="margin-top:36px">Con IJV trabajas con un equipo que monta, mide y mejora el agente cada mes.</p>
+  <div class="foot"><span>IJV Agency · Lima, Perú</span><span>11</span></div>
+</section>
+
+</div>
+<div class="nav"><button id="prev" aria-label="Anterior">&#8592;</button><button id="next" aria-label="Siguiente">&#8594;</button></div>
+<div class="pager" id="pager"></div>
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(e,k){e.classList.toggle('on',k===i)});
+    document.getElementById('pager').textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));}
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(s.length-1);});
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  document.getElementById('next').onclick=function(){go(i+1)};
+  var h=parseInt(location.hash.slice(1),10);go(h?h-1:0);
+})();
+</script>
+</body>
+</html>

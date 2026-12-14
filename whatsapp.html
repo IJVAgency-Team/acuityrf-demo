@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Simulador del agente · Acuity RF · demo IJV</title>
+<style>
+@font-face{font-family:"Poppins";font-weight:400;src:url(./assets/poppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Poppins";font-weight:700;src:url(./assets/poppins_n7.56758dcf284489feb014a026f3727f2f20a54626.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lato";font-weight:400;src:url(./assets/lato_n4.c3b93d431f0091c8be23185e15c9d1fee1e971c5.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lato";font-weight:700;src:url(./assets/lato_n7.900f219bc7337bc57a7a2151983f0a4a4d9d5dcf.woff2) format("woff2");font-display:swap}
+:root{--navy:#204576;--navy2:#16325a;--sky:#4AB5E8;--lime:#BED633;--ink:#1d2733;--mut:#5d6b7a;--line:#dde3ea;--bg:#eef2f6;--card:#fff;--hot:#c0392b;--warm:#d98a00;--cold:#5d7a96}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Lato,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
+img{max-width:100%;height:auto}
+h1,h2,h3,.pop{font-family:Poppins,Lato,sans-serif}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:20px;padding:10px 24px;flex-wrap:wrap}
+.top img{width:92px;height:auto;display:block}
+.top nav{display:flex;gap:4px;margin-left:12px;flex-wrap:wrap}
+.top nav a{color:#cfe0f3;text-decoration:none;font:400 13px Poppins,sans-serif;padding:8px 12px;border-radius:6px}
+.top nav a.on{background:rgba(255,255,255,.14);color:#fff}
+.top nav a:hover{color:#fff}
+.top .tag{margin-left:auto;font-size:12px;color:#cfe0f3}
+.wrap>*{min-width:0}
+.wrap{display:grid;grid-template-columns:270px minmax(340px,1fr) 330px;gap:20px;padding:20px 24px;max-width:1500px;margin:0 auto;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.pad{padding:14px 16px}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:700}
+.esc{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+.esc:hover{border-color:var(--sky)}
+.esc.on{border-color:var(--navy);box-shadow:0 0 0 2px rgba(32,69,118,.15);background:#f5f9fd}
+.esc b{display:flex;gap:8px;align-items:center;font:700 13px Poppins,sans-serif}
+.esc i{font-style:normal;background:var(--navy);color:#fff;border-radius:5px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.esc span{display:block;font-size:12.5px;color:var(--mut);margin-top:4px}
+.esc.live i{background:var(--lime);color:var(--navy)}
+.stage{max-width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btn{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:8px 14px;font:700 13px Poppins,sans-serif;cursor:pointer}
+.btn.p{background:var(--navy);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{padding:5px 10px;font-size:12px}
+.modo{font-size:12.5px;color:var(--mut);text-align:center}
+.modo b{color:var(--navy)}
+/* teléfono */
+.phone{width:372px;max-width:100%;background:#0b141a;border-radius:34px;padding:11px;box-shadow:0 14px 40px rgba(20,40,70,.28)}
+.scr{background:#e9e2d6;border-radius:24px;overflow:hidden;height:640px;display:flex;flex-direction:column;position:relative}
+.wh{background:#075e54;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.av img{width:30px}
+.wh b{font:700 14px Poppins,sans-serif;display:block;line-height:1.2}
+.wh small{font-size:11.5px;opacity:.85}
+.msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background:#efe7db}
+.m{max-width:84%;padding:7px 9px 5px;border-radius:8px;font-size:14px;line-height:1.38;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.m.in{align-self:flex-end;background:#d9fdd3}
+.m.out{align-self:flex-start;background:#fff}
+.m time{display:block;text-align:right;font-size:10.5px;color:#7b8794;margin-top:2px}
+.m.tpl{border-left:4px solid var(--lime)}
+.badge{display:inline-block;background:#fff4c9;color:#7a5b00;border-radius:4px;font-size:10.5px;padding:1px 6px;margin-bottom:4px;font-weight:700}
+.sysm{align-self:center;background:#e1f0f8;color:#33546d;border-radius:7px;font-size:12px;padding:5px 10px;text-align:center;max-width:92%}
+.gapm{align-self:center;background:#fff;color:#5d6b7a;border-radius:12px;font-size:11.5px;padding:3px 12px;border:1px solid #d6dbe1}
+.ref{align-self:center;width:92%;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.15);font-size:12.5px}
+.ref .h{background:var(--navy);color:#fff;padding:6px 10px;font-size:11.5px}
+.ref .b{padding:8px 10px}
+.ref .b b{display:block;font:700 13px Poppins,sans-serif}
+.ref .b span{color:var(--mut)}
+.typing{align-self:flex-start;background:#fff;border-radius:8px;padding:8px 12px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#98a2ad;margin:0 2px;animation:bl 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.cardx{align-self:center;width:94%;background:#fff;border-radius:9px;border:1px solid #cdd6df;overflow:hidden;font-size:12.5px;box-shadow:0 1px 3px rgba(0,0,0,.12);animation:pop .25s ease-out}
+.cardx .h{padding:7px 10px;font:700 11.5px Poppins,sans-serif;color:#fff;background:var(--navy);display:flex;justify-content:space-between;gap:8px}
+.cardx.sf .h{background:#0b6ea8}
+.cardx dl{margin:0;padding:8px 10px;display:grid;grid-template-columns:98px 1fr;gap:3px 8px}
+.cardx dt{color:var(--mut)}.cardx dd{margin:0;font-weight:700}
+.cardx .n{padding:0 10px 9px;color:var(--mut);font-size:11.5px}
+.inp{background:#f0f2f5;padding:8px;display:flex;gap:8px;align-items:center}
+.inp div,.inp input{flex:1;background:#fff;border-radius:20px;padding:9px 13px;color:#8a95a0;font:14px Lato,sans-serif;border:0;min-height:38px;outline:0}
+.inp input{color:var(--ink)}
+.inp .send{flex:none;width:38px;height:38px;border-radius:50%;background:#128c7e;border:0;color:#fff;cursor:pointer;font-size:16px}
+.inp .send:disabled{opacity:.5}
+/* correo */
+.mail{background:#fff;height:100%;display:flex;flex-direction:column}
+.mail .mh{background:#f4f6f9;border-bottom:1px solid var(--line);padding:9px 12px;font:700 13px Poppins,sans-serif;display:flex;justify-content:space-between}
+.mail .thr{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px;background:#fafbfc}
+.em{border:1px solid var(--line);border-radius:8px;background:#fff;animation:pop .2s ease-out}
+.em .eh{padding:8px 11px;border-bottom:1px solid #edf0f3;font-size:12px;color:var(--mut)}
+.em .eh b{color:var(--ink);font-size:13px}
+.em .ebody{padding:10px 12px;font-size:13.5px;white-space:pre-wrap}
+.em.agente .eh{background:#eaf3fb}
+.wide .phone{width:560px;background:#cfd8e2;border-radius:14px;padding:6px;box-shadow:0 8px 26px rgba(20,40,70,.18)}
+.wide .scr{height:640px;background:#fff;border-radius:14px}
+/* panel derecho */
+.cap dl{margin:0;display:grid;grid-template-columns:112px 1fr;gap:6px 10px;font-size:13.5px}
+.cap dt{color:var(--mut)}
+.cap dd{margin:0;font-weight:700;min-height:20px}
+.cap dd.e{color:#b6c0ca;font-weight:400}
+.cap dd.flash{animation:fl 1.4s}
+@keyframes fl{0%{background:#fff3b0}100%{background:transparent}}
+.chip{display:inline-block;border-radius:12px;padding:2px 10px;font:700 12px Poppins,sans-serif;color:#fff}
+.chip.c{background:var(--hot)}.chip.t{background:var(--warm)}.chip.f{background:var(--cold)}.chip.n{background:#9aa7b4}
+.kpi{display:flex;gap:10px;margin-bottom:12px}
+.kpi div{flex:1;background:#f5f9fd;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpi b{display:block;font:700 18px Poppins,sans-serif;color:var(--navy)}
+.kpi span{font-size:11.5px;color:var(--mut)}
+.foot{max-width:1500px;margin:0 auto;padding:0 24px 28px;color:var(--mut);font-size:12px}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+@media(max-width:1180px){.wrap{grid-template-columns:240px 1fr}.wrap>.cap-col{grid-column:1/-1}.wide .phone{width:100%}}
+@media(max-width:820px){
+  .top{padding:10px 14px}.top .tag{margin-left:0;width:100%}
+  .wrap{grid-template-columns:1fr;padding:12px 12px 20px;gap:14px}
+  .escs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+  .escs .esc{min-width:200px;margin:0;flex:none}
+  .scr{height:560px}
+  .phone{border-radius:26px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="./assets/logo-acuity.png" alt="Acuity RF">
+  <nav aria-label="Demo">
+    <a class="on" href="/whatsapp">Simulador WhatsApp y correo</a>
+    <a href="/crm">Así llega a tu Salesforce</a>
+    <a href="/circuito">Circuito</a>
+    <a href="/">Sitio</a>
+  </nav>
+  <span class="tag">Demostración preparada por IJV Agency para Acuity RF · datos y personas ficticios</span>
+</header>
+
+<div class="wrap">
+  <aside class="card pad">
+    <h2>Escenarios</h2>
+    <div class="escs" id="escs"></div>
+    <p class="note">Horario del equipo comercial (supuesto): lunes a viernes 9:00 a 18:00, hora de Ciudad de México. Fuera de ese horario el agente atiende y deja la tarea lista para la mañana.</p>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="kpi" id="kpi" style="width:372px;max-width:100%"></div>
+    <div class="phone"><div class="scr" id="scr"></div></div>
+    <div class="ctl" id="ctl"></div>
+    <div class="modo" id="modo"></div>
+  </main>
+
+  <aside class="card pad cap-col">
+    <h2>Lo que el agente va capturando</h2>
+    <div class="cap"><dl id="cap"></dl></div>
+    <p class="note" id="capnote"></p>
+  </aside>
+</div>
+<div class="foot">El agente nunca cotiza: el precio lo arma el equipo comercial según proyecto y condición de partner. Los nombres, empresas y teléfonos son de ejemplo. La vista de Salesforce es ilustrativa: en producción esto vive dentro de su Salesforce.</div>
+
+<script src="./config.js"></script>
+<script src="./shared.js"></script>
+<script src="./live.js"></script>
+<script>
+(function(){
+'use strict';
+var qs = new URLSearchParams(location.search);
+var $ = function(id){ return document.getElementById(id); };
+var CFG = (window.ACUITY_CONFIG && typeof window.ACUITY_CONFIG==='object') ? window.ACUITY_CONFIG : {};
+var CHAT_URL = typeof CFG.chat === 'string' ? CFG.chat : '';
+var MOCK = qs.get('mock') === '1' || !/^https?:$/.test(location.protocol) || !CHAT_URL;
+
+var FIELDS = [['nombre','Contacto'],['empresa','Empresa'],['pais','País y ciudad'],['tipo','Tipo'],['producto','Producto de interés'],['necesidad','Necesidad técnica'],['tamano','Tamaño'],['plazo','Plazo'],['herr','Herramientas hoy'],['canal','Canal y fuente'],['puntaje','Puntaje'],['owner','Asignado a']];
+
+/* ───────── Guiones (deterministas, sin IA) ───────── */
+var S = {};
+S.A = { key:'A', canal:'wa', titulo:'Integrador de México desde un anuncio, 22:40', sub:'Fuera de horario · pregunta precio · el agente no cotiza',
+ agente:'Asistente virtual de Acuity RF', numero:'+52 442 555 0143', kpi:['4 s','primera respuesta','22:40','fuera de horario'],
+ lead:{ id:'sim-A', company:'Redes y Telecom del Bajío', contact:'Ricardo Salazar', role:'Director de proyectos', country:'México', city:'Querétaro', phone:'+52 442 555 0143', email:'', source:'Meta Ads – WhatsApp', campaign:'LATAM-Integradores-Dic26 · Sidekick 2 Wi-Fi 6E', tipo:'Integrador/Partner', need:'Survey y validación Wi-Fi 6E de un hospital de 4 pisos (~120 APs)', product:'Ekahau Sidekick 2 + Ekahau AI Pro', size:'~120 APs · 4 pisos', timeline:'Inicio en febrero', score:'Caliente', owner:'Equipo comercial México', status:'Nuevo', summary:'Integrador de Querétaro. Proyecto hospitalario de 4 pisos, ~120 APs, Wi-Fi 6E, arranque en febrero. Hoy usa AI Pro con licencia antigua y survey sin Sidekick. Pidió precio del kit: no se cotizó, se derivó.', task:'Llamar mañana 9:00 (hora CDMX) · SLA 1 h hábil', demo:false },
+ steps:[
+ {k:'ref',t:'22:40',title:'Hospital 4 pisos con Wi-Fi 6E: ¿ya viste el Sidekick 2?',sub:'Anuncio de Meta · Campaña LATAM-Integradores-Dic26',cap:{canal:'WhatsApp · Meta Ads (anuncio)'}},
+ {k:'sys',text:'Sábado 22:40 hora CDMX · el equipo comercial está fuera de horario'},
+ {k:'in',t:'22:40',text:'Hola, vi su anuncio del Sidekick 2. Tengo un proyecto de un hospital y quiero saber cómo le hago para cotizarlo'},
+ {k:'out',t:'22:40',text:'Hola, soy el asistente virtual de Acuity RF, con inteligencia artificial. Veo que llegas por el anuncio del Ekahau Sidekick 2. Te ayudo y dejo tu consulta lista para el equipo comercial. ¿Cómo te llamas?'},
+ {k:'in',t:'22:41',text:'Ricardo Salazar',cap:{nombre:'Ricardo Salazar'}},
+ {k:'out',t:'22:41',text:'Gracias, Ricardo. ¿De qué empresa me escribes?'},
+ {k:'in',t:'22:41',text:'Redes y Telecom del Bajío',cap:{empresa:'Redes y Telecom del Bajío'}},
+ {k:'out',t:'22:41',text:'¿Desde qué país y ciudad?'},
+ {k:'in',t:'22:42',text:'México, Querétaro',cap:{pais:'México · Querétaro'}},
+ {k:'out',t:'22:42',text:'¿Tu empresa es integrador o partner que diseña e instala redes Wi-Fi, o eres usuario final?'},
+ {k:'in',t:'22:42',text:'Somos integrador. Hacemos redes para hospitales y manufactura',cap:{tipo:'Integrador/Partner'}},
+ {k:'out',t:'22:42',text:'Perfecto. Cuéntame del proyecto: ¿qué tipo de sitio es y de qué tamaño?'},
+ {k:'in',t:'22:43',text:'Hospital de 4 pisos, calculo unos 120 APs y queremos Wi-Fi 6E',cap:{necesidad:'Hospital · Wi-Fi 6E',tamano:'~120 APs · 4 pisos',producto:'Sidekick 2'}},
+ {k:'out',t:'22:43',text:'Entendido: hospital de 4 pisos, unos 120 APs en Wi-Fi 6E. ¿Para cuándo necesitas arrancar el survey?'},
+ {k:'in',t:'22:43',text:'Para febrero',cap:{plazo:'Febrero'}},
+ {k:'out',t:'22:44',text:'¿Qué herramientas usan hoy para diseñar y validar el Wi-Fi?'},
+ {k:'in',t:'22:44',text:'Tenemos Ekahau AI Pro con una licencia vieja y hacemos el survey con una laptop. Queremos el Sidekick 2',cap:{herr:'AI Pro (licencia antigua) + laptop',producto:'Sidekick 2 + AI Pro'}},
+ {k:'in',t:'22:44',text:'¿Cuánto cuesta el kit completo?'},
+ {k:'out',t:'22:44',text:'Buena pregunta, pero el precio no lo manejo yo. Lo arma el equipo comercial según tu proyecto y tu condición de partner, para darte la cifra correcta con licencias y capacitación. Mientras tanto te dejo todo listo para que no tengas que repetir nada. ¿Este mismo WhatsApp es el mejor medio para que te contacten?'},
+ {k:'in',t:'22:45',text:'Sí, este mismo. Mejor en la mañana',cap:{puntaje:'Caliente'}},
+ {k:'out',t:'22:45',text:'Listo, Ricardo. Ya dejé tu caso con el equipo comercial de México. Te escriben mañana desde las 9:00, hora de Ciudad de México. Gracias por escribir a Acuity RF.'},
+ {k:'resumen'},
+ {k:'sf',owner:'Equipo comercial México',cap:{owner:'Equipo comercial México'}}
+ ]};
+S.B = { key:'B', canal:'wa', titulo:'Insiste en el precio (Colombia, renovación SaaS)', sub:'El agente sostiene la regla y ofrece alternativas',
+ agente:'Asistente virtual de Acuity RF', numero:'+57 300 555 0188', kpi:['3','veces pidió precio','0','cifras dadas'],
+ lead:{ id:'sim-B', company:'Soluciones Wi-Fi Cafetero SAS', contact:'Camila Restrepo', role:'Gerente comercial', country:'Colombia', city:'Pereira', phone:'+57 300 555 0188', email:'', source:'Meta Ads – WhatsApp', campaign:'LATAM-Integradores-Dic26 · Licencias SaaS', tipo:'Integrador/Partner', need:'Renovación de 6 licencias Ekahau AI Pro bajo el modelo SaaS', product:'Ekahau AI Pro (licencia SaaS)', size:'6 licencias', timeline:'Vencen el 15-ene', score:'Caliente', owner:'Equipo comercial Sudamérica', status:'Nuevo', summary:'Integrador de Pereira. Renueva 6 licencias AI Pro (vencen el 15-ene) y evalúa el modelo SaaS. Pidió precio 3 veces: no se cotizó; aceptó ficha técnica y llamada de un ingeniero.', task:'Llamar hoy 4:00 pm (hora Bogotá) · SLA 1 h hábil', demo:false },
+ steps:[
+ {k:'sys',text:'Martes 10:20 hora de Bogotá · dentro del horario del equipo'},
+ {k:'in',t:'10:20',text:'Buenos días, necesito renovar unas licencias de Ekahau AI Pro. ¿Cuánto vale la renovación SaaS?'},
+ {k:'out',t:'10:20',text:'Buenos días, soy el asistente virtual de Acuity RF, con inteligencia artificial. Te ayudo con la renovación. El precio lo arma el equipo comercial según la cantidad de licencias y tu condición de partner; yo me encargo de dejarte todo listo para que te lo envíen. ¿Cómo te llamas?'},
+ {k:'in',t:'10:21',text:'Camila Restrepo, de Soluciones Wi-Fi Cafetero',cap:{nombre:'Camila Restrepo',empresa:'Soluciones Wi-Fi Cafetero SAS'}},
+ {k:'out',t:'10:21',text:'Gracias, Camila. ¿Desde qué ciudad escribes?'},
+ {k:'in',t:'10:21',text:'Pereira, Colombia. Somos integradores, hacemos redes para hoteles y clínicas',cap:{pais:'Colombia · Pereira',tipo:'Integrador/Partner',canal:'WhatsApp · Meta Ads'}},
+ {k:'out',t:'10:22',text:'Perfecto. ¿Cuántas licencias necesitas renovar y cuándo vencen?'},
+ {k:'in',t:'10:22',text:'Son 6 licencias y vencen el 15 de enero. Pero dame un precio de una vez, es para ver si me conviene el SaaS',cap:{producto:'AI Pro (licencia SaaS)',tamano:'6 licencias',plazo:'Vencen el 15-ene',necesidad:'Renovación bajo modelo SaaS'}},
+ {k:'out',t:'10:22',text:'Entiendo que necesitas un número para decidir. Si te doy una cifra sin validar tu volumen y tu condición de partner, podría quedar equivocada en tu contra, y prefiero que recibas la correcta. Lo que sí puedo hacer ahora: enviarte la ficha técnica del modelo SaaS o agendar una demo con un ingeniero. ¿Cuál prefieres?'},
+ {k:'in',t:'10:23',text:'Solo dame un aproximado, aunque sea un rango'},
+ {k:'out',t:'10:23',text:'No puedo darte ni un rango, Camila, porque no manejo precios de licencias. Lo que te adelanto es que el equipo comercial responde el mismo día hábil. Si quieres, también puedo anotar que necesitas comparar SaaS contra licencia perpetua para que llegues a la llamada con ambos escenarios.'},
+ {k:'in',t:'10:23',text:'Es que en su página salen precios'},
+ {k:'out',t:'10:24',text:'Los precios de la tienda son de lista para algunos productos. Para licencias y para integradores, la condición vigente la confirma el equipo comercial. Por eso lo derivo con tu caso completo, así no repites nada.'},
+ {k:'in',t:'10:24',text:'Ok, que me llamen. Ficha técnica y comparación SaaS vs perpetua, por favor',cap:{puntaje:'Caliente'}},
+ {k:'out',t:'10:25',text:'Listo, Camila. Dejé tu caso con el equipo comercial de Sudamérica, con la ficha técnica y la comparación solicitada. Te llaman hoy por la tarde.'},
+ {k:'resumen'},
+ {k:'sf',owner:'Equipo comercial Sudamérica',cap:{owner:'Equipo comercial Sudamérica'}}
+ ]};
+S.C = { key:'C', canal:'wa', titulo:'Usuario final, no integrador (dueño de un hotel)', sub:'No se descarta: se conecta con un partner certificado',
+ agente:'Asistente virtual de Acuity RF', numero:'+51 900 555 0199', kpi:['0','vendedores distraídos','1','derivado a partner'],
+ lead:{ id:'sim-C', company:'Hotel Mirador del Valle', contact:'Andrés Huamán', role:'Propietario', country:'Perú', city:'Cusco', phone:'+51 900 555 0199', email:'', source:'Meta Ads – WhatsApp', campaign:'LATAM-Integradores-Dic26', tipo:'Usuario final', need:'Wi-Fi deficiente en hotel de 28 habitaciones', product:'—', size:'28 habitaciones', timeline:'Sin plazo', score:'Frío', owner:'Equipo comercial Sudamérica', status:'No calificado – usuario final → derivar a partner', summary:'Usuario final (hotel boutique en Cusco, 28 habitaciones, Wi-Fi malo). No compra directo. Se le ofreció conectarlo con un partner certificado en Perú; aceptó.', task:'Derivar a un partner certificado en Perú · sin llamada de ventas', demo:false },
+ steps:[
+ {k:'in',t:'20:05',text:'Buenas noches, tengo un hotel y el wifi anda pésimo. Vi que ustedes venden equipos para eso'},
+ {k:'out',t:'20:05',text:'Buenas noches, soy el asistente virtual de Acuity RF, con inteligencia artificial. Con gusto te oriento. ¿Cómo te llamas?'},
+ {k:'in',t:'20:05',text:'Andrés Huamán',cap:{nombre:'Andrés Huamán'}},
+ {k:'out',t:'20:06',text:'Gracias, Andrés. ¿Cómo se llama tu hotel y en qué ciudad está?'},
+ {k:'in',t:'20:06',text:'Hotel Mirador del Valle, en Cusco',cap:{empresa:'Hotel Mirador del Valle',pais:'Perú · Cusco',canal:'WhatsApp · Meta Ads'}},
+ {k:'out',t:'20:06',text:'Una consulta para orientarte bien: ¿tu empresa instala redes Wi-Fi para otros clientes, o es tu propio hotel el que necesita mejorar su Wi-Fi?'},
+ {k:'in',t:'20:07',text:'Es mi hotel. Son 28 habitaciones y a los huéspedes se les corta el internet',cap:{tipo:'Usuario final',tamano:'28 habitaciones',necesidad:'Wi-Fi deficiente en hotel'}},
+ {k:'out',t:'20:07',text:'Gracias por aclararlo, Andrés. Acuity RF distribuye las herramientas Ekahau a integradores certificados que diseñan e instalan estas redes; no instalamos ni vendemos directo al hotel. Lo mejor para ti es un partner certificado en Perú que haga un diagnóstico de tu Wi-Fi. ¿Quieres que te conecte con uno?'},
+ {k:'in',t:'20:08',text:'Sí, por favor. No sabía que era así',cap:{puntaje:'Frío'}},
+ {k:'out',t:'20:08',text:'Sin problema. Dejé tu caso con el equipo comercial para que te presenten a un partner certificado de tu país; te escriben en el siguiente horario hábil. Para ir adelantando, tú puedes anotar en qué zonas del hotel se corta más el internet. Gracias por escribir.'},
+ {k:'resumen'},
+ {k:'sf',owner:'Equipo comercial Sudamérica',cap:{owner:'Derivación a partner (Perú)'}}
+ ]};
+S.D = { key:'D', canal:'wa', titulo:'El lead se enfría: seguimiento a las 24 h y 72 h', sub:'Plantillas aprobadas por Meta · tope de 3 toques · reactivación',
+ agente:'Asistente virtual de Acuity RF', numero:'+54 11 5555 0144', kpi:['2','seguimientos automáticos','1','lead reactivado'],
+ lead:{ id:'sim-D', company:'Redes y Datos del Plata', contact:'Julián Ferraro', role:'Director', country:'Argentina', city:'Buenos Aires', phone:'+54 11 5555 0144', email:'', source:'Meta Ads – WhatsApp', campaign:'LATAM-Integradores-Dic26', tipo:'Integrador/Partner', need:'Survey de una oficina de 30 APs; consulta por Sidekick 2', product:'Ekahau Sidekick 2', size:'30 APs', timeline:'Enero', score:'Tibio', owner:'Equipo comercial Sudamérica', status:'Nuevo', summary:'Integrador de Buenos Aires. Dejó de responder; se reactivó con el seguimiento de 72 h. Oficina de 30 APs, arranque en enero.', task:'Llamar mañana 10:00 (hora Buenos Aires) · SLA 1 h hábil', demo:false },
+ steps:[
+ {k:'in',t:'Lun 18:30',text:'Hola, quiero info del Sidekick 2'},
+ {k:'out',t:'Lun 18:30',text:'Hola, soy el asistente virtual de Acuity RF, con inteligencia artificial. Te ayudo con el Sidekick 2. ¿Cómo te llamas?'},
+ {k:'in',t:'Lun 18:31',text:'Julián Ferraro, de Redes y Datos del Plata',cap:{nombre:'Julián Ferraro',empresa:'Redes y Datos del Plata',pais:'Argentina · Buenos Aires',canal:'WhatsApp · Meta Ads',producto:'Sidekick 2'}},
+ {k:'out',t:'Lun 18:31',text:'Gracias, Julián. ¿Tu empresa es integrador o partner que instala redes Wi-Fi, o eres usuario final?'},
+ {k:'gap',text:'Julián deja de responder'},
+ {k:'gap',text:'Pasan 24 horas'},
+ {k:'tpl',t:'Mar 18:31',text:'Hola Julián, soy el asistente virtual de Acuity RF. Ayer dejaste una consulta sobre el Ekahau Sidekick 2. ¿Quieres que la deje lista para el equipo comercial? Solo falta saber si eres integrador y de qué tamaño es tu proyecto.',nota:'Plantilla de WhatsApp aprobada por Meta (la ventana de 24 h ya cerró) · toque 1 de 3'},
+ {k:'gap',text:'Julián tampoco responde'},
+ {k:'gap',text:'Pasan 72 horas'},
+ {k:'tpl',t:'Jue 18:31',text:'Hola Julián, último aviso de mi parte: tu consulta sobre el Sidekick 2 sigue abierta. Si prefieres no recibir más mensajes, responde BAJA. Si aún te interesa, cuéntame de tu proyecto y lo dejo con el equipo.',nota:'Plantilla aprobada por Meta · toque 2 de 3 · después de esto no se insiste más'},
+ {k:'in',t:'Vie 09:12',text:'Disculpá, estuve de viaje. Sí, soy integrador. Es una oficina de unos 30 APs, para enero',cap:{tipo:'Integrador/Partner',tamano:'30 APs',plazo:'Enero',necesidad:'Survey de oficina'}},
+ {k:'sys',text:'Julián escribió: se abre una ventana nueva de 24 h y el agente vuelve a responder sin plantilla'},
+ {k:'out',t:'Vie 09:12',text:'Gracias por volver, Julián. Con 30 APs para enero el equipo comercial puede armarte lo que necesitas. ¿Qué herramientas usan hoy para el survey?'},
+ {k:'in',t:'Vie 09:13',text:'Solo analizadores de mano, nada de Ekahau todavía',cap:{herr:'Analizadores de mano (sin Ekahau)',puntaje:'Tibio'}},
+ {k:'out',t:'Vie 09:13',text:'Perfecto. Dejé tu caso con el equipo comercial de Sudamérica. Te llaman mañana desde las 10:00, hora de Buenos Aires.'},
+ {k:'resumen'},
+ {k:'sf',owner:'Equipo comercial Sudamérica',cap:{owner:'Equipo comercial Sudamérica'}}
+ ]};
+S.E = { key:'E', canal:'mail', titulo:'Canal correo: integrador de Chile', sub:'Misma calificación, mismo resultado en Salesforce',
+ agente:'Asistente virtual de Acuity RF', numero:'info@acuityrf.com', kpi:['2 min','primera respuesta','1','lead en Salesforce'],
+ lead:{ id:'sim-E', company:'Ingeniería Inalámbrica Austral SpA', contact:'Fernanda Araya', role:'Ingeniera de proyectos', country:'Chile', city:'Santiago', phone:'', email:'f.araya@ejemplo.cl', source:'Email', campaign:'—', tipo:'Integrador/Partner', need:'Equipamiento de survey para 3 ingenieros; bodegas y centros logísticos', product:'Ekahau Sidekick 2 + Ekahau AI Pro', size:'3 ingenieros', timeline:'Enero', score:'Tibio', owner:'Equipo comercial Sudamérica', status:'Nuevo', summary:'Integrador de Santiago. Equipa a 3 ingenieros para surveys en bodegas logísticas. Pidió cotización: no se cotizó, se derivó con resumen.', task:'Escribir mañana 10:00 (hora Santiago) · SLA 1 día hábil', demo:false },
+ steps:[
+ {k:'mail',dir:'in',t:'Lun 21:02',from:'Fernanda Araya <f.araya@ejemplo.cl>',to:'info@acuityrf.com',subj:'Cotización Sidekick 2 y licencias para 3 ingenieros',body:'Buenas tardes,\n\nSomos una empresa de ingeniería inalámbrica en Santiago y estamos equipando a tres ingenieros de campo. Necesitamos cotización de Ekahau Sidekick 2 y las licencias asociadas.\n\nQuedo atenta.\nFernanda Araya',cap:{nombre:'Fernanda Araya',empresa:'Ingeniería Inalámbrica Austral SpA',pais:'Chile · Santiago',canal:'Correo · info@acuityrf.com',producto:'Sidekick 2 + licencias',tamano:'3 ingenieros'}},
+ {k:'mail',dir:'out',t:'Lun 21:04',from:'Asistente virtual de Acuity RF <info@acuityrf.com>',to:'Fernanda Araya',subj:'Re: Cotización Sidekick 2 y licencias para 3 ingenieros',body:'Hola Fernanda,\n\nSoy el asistente virtual de Acuity RF, con inteligencia artificial. Recibí tu solicitud y la dejaré lista para el equipo comercial.\n\nPara orientarte bien, ¿tu empresa diseña e instala redes Wi-Fi para otros clientes (integrador o partner), o es para uso interno?\n\nSaludos,\nAsistente virtual · Acuity RF'},
+ {k:'mail',dir:'in',t:'Lun 21:30',from:'Fernanda Araya <f.araya@ejemplo.cl>',to:'info@acuityrf.com',subj:'Re: Cotización Sidekick 2 y licencias para 3 ingenieros',body:'Somos integradores. Hacemos surveys en bodegas y centros logísticos, proyectos de unos 20.000 m². Lo necesitamos para enero.',cap:{tipo:'Integrador/Partner',necesidad:'Survey en bodegas (~20.000 m²)',plazo:'Enero',puntaje:'Tibio'}},
+ {k:'mail',dir:'out',t:'Lun 21:31',from:'Asistente virtual de Acuity RF <info@acuityrf.com>',to:'Fernanda Araya',subj:'Re: Cotización Sidekick 2 y licencias para 3 ingenieros',body:'Gracias, Fernanda. Ya tengo lo necesario: tres ingenieros, surveys en bodegas de unos 20.000 m², arranque en enero.\n\nLa cotización la arma el equipo comercial según el proyecto y tu condición de partner, así que yo no puedo darte cifras. Les dejé tu caso completo y te escriben mañana desde las 10:00, hora de Santiago. Si te sirve, pueden enviarte la ficha técnica del Sidekick 2.\n\nSaludos,\nAsistente virtual · Acuity RF'},
+ {k:'resumen'},
+ {k:'sf',owner:'Equipo comercial Sudamérica',cap:{owner:'Equipo comercial Sudamérica'}}
+ ]};
+var ORDER = ['A','B','C','D','E'];
+
+/* ───────── Estado y render ───────── */
+var st = { cur:null, i:0, run:false, timer:null, speed:1, caps:{}, live:null, sesion:'', enVuelo:false, mini:null, nUser:0 };
+var scr = $('scr'), stage = $('stage');
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function nl(s){ return esc(s); }
+function scoreChip(v){ var c = v==='Caliente'?'c':(v==='Tibio'?'t':(v==='Frío'?'f':'n')); return '<span class="chip '+c+'">'+esc(v)+'</span>'; }
+
+function renderCap(flashKey){
+  var h='';
+  FIELDS.forEach(function(f){
+    var v = st.caps[f[0]];
+    var inner = v ? (f[0]==='puntaje' ? scoreChip(v) : esc(v)) : 'por capturar';
+    h += '<dt>'+f[1]+'</dt><dd class="'+(v?'':'e')+(flashKey===f[0]?' flash':'')+'">'+inner+'</dd>';
+  });
+  $('cap').innerHTML = h;
+}
+function setCap(c){ if(!c) return; var last=null; Object.keys(c).forEach(function(k){ st.caps[k]=c[k]; last=k; }); renderCap(last); }
+
+function chrome(sc){
+  var wide = sc.canal==='mail';
+  stage.classList.toggle('wide', wide);
+  var h = '';
+  if(wide){
+    h = '<div class="mail"><div class="mh"><span>Bandeja de entrada · info@acuityrf.com</span><span style="font-weight:400;color:#5d6b7a">Canal correo</span></div><div class="thr" id="msgs"></div></div>';
+  } else {
+    h = '<div class="wh"><div class="av"><img src="./assets/logo-acuity.png" alt="" style="filter:invert(1) hue-rotate(180deg)"></div><div><b>Acuity RF Solutions</b><small>cuenta comercial · asistente con IA</small></div></div>'+
+        '<div class="msgs" id="msgs"></div>'+
+        '<div class="inp"><div id="fake">Mensaje</div><button class="send" disabled aria-label="Enviar">&#10148;</button></div>';
+  }
+  scr.innerHTML = h;
+  $('kpi').style.width = wide ? '560px' : '372px';
+  $('kpi').innerHTML = sc.kpi ? '<div><b>'+esc(sc.kpi[0])+'</b><span>'+esc(sc.kpi[1])+'</span></div><div><b>'+esc(sc.kpi[2])+'</b><span>'+esc(sc.kpi[3])+'</span></div>' : '';
+}
+function msgs(){ return $('msgs'); }
+function scroll(){ var m = msgs(); if(m) m.scrollTop = m.scrollHeight; }
+function add(html){ msgs().insertAdjacentHTML('beforeend', html); scroll(); }
+
+function paintStep(sc, s){
+  if(s.k==='in') add('<div class="m in">'+nl(s.text)+'<time>'+esc(s.t)+' &#10003;&#10003;</time></div>');
+  else if(s.k==='out') add('<div class="m out">'+nl(s.text)+'<time>'+esc(s.t)+'</time></div>');
+  else if(s.k==='tpl') add('<div class="m out tpl"><span class="badge">'+esc(s.nota)+'</span><br>'+nl(s.text)+'<time>'+esc(s.t)+'</time></div>');
+  else if(s.k==='sys') add('<div class="sysm">'+esc(s.text)+'</div>');
+  else if(s.k==='gap') add('<div class="gapm">'+esc(s.text)+'</div>');
+  else if(s.k==='ref') add('<div class="ref"><div class="h">Respondiste a un anuncio de Acuity RF</div><div class="b"><b>'+esc(s.title)+'</b><span>'+esc(s.sub)+'</span></div></div>');
+  else if(s.k==='mail') add('<div class="em '+(s.dir==='out'?'agente':'')+'"><div class="eh"><b>'+esc(s.subj)+'</b><br>De: '+esc(s.from)+' · Para: '+esc(s.to)+' · '+esc(s.t)+'</div><div class="ebody">'+nl(s.body)+'</div></div>');
+  else if(s.k==='resumen'){ var l=sc.lead;
+    add('<div class="cardx"><div class="h"><span>Resumen para el equipo comercial</span><span>generado por el agente</span></div><dl>'+
+      '<dt>Contacto</dt><dd>'+esc(l.contact)+' · '+esc(l.role)+'</dd><dt>Empresa</dt><dd>'+esc(l.company)+'</dd><dt>País</dt><dd>'+esc(l.country)+' · '+esc(l.city)+'</dd>'+
+      '<dt>Tipo</dt><dd>'+esc(l.tipo)+'</dd><dt>Necesidad</dt><dd>'+esc(l.need)+'</dd><dt>Producto</dt><dd>'+esc(l.product)+'</dd><dt>Tamaño y plazo</dt><dd>'+esc(l.size)+' · '+esc(l.timeline)+'</dd><dt>Puntaje</dt><dd>'+scoreChip(l.score)+'</dd></dl>'+
+      '<div class="n">Precio: no cotizado. Lo arma el equipo comercial según proyecto y condición de partner.</div></div>');
+    setCap({puntaje:l.score});
+  }
+  else if(s.k==='sf'){ var l2=sc.lead;
+    var tipoRes = l2.tipo==='Usuario final' ? 'Lead creado en Salesforce · No calificado – usuario final → derivar a partner' : 'Lead creado en Salesforce · asignado a '+esc(s.owner);
+    add('<div class="cardx sf"><div class="h"><span>'+tipoRes+'</span><span>ilustrativo</span></div><dl>'+
+      '<dt>LeadSource</dt><dd>'+esc(l2.source)+'</dd><dt>Campaign</dt><dd>'+esc(l2.campaign)+'</dd><dt>Owner</dt><dd>'+esc(s.owner)+'</dd><dt>Tarea</dt><dd>'+esc(l2.task)+'</dd><dt>Transcripción</dt><dd>adjunta como actividad</dd></dl>'+
+      '<div class="n"><a href="/crm?lead='+esc(l2.id)+'" style="color:#0b6ea8;font-weight:700">Ver este lead en la vista tipo Salesforce &rarr;</a></div></div>');
+    persist(sc);
+  }
+  if(s.cap) setCap(s.cap);
+}
+
+function persist(sc){
+  var l = JSON.parse(JSON.stringify(sc.lead));
+  l.created = new Date().toISOString(); l.demo = false; l.escenario = sc.key; l.fromSim = true;
+  l.transcript = sc.steps.filter(function(x){ return x.k==='in'||x.k==='out'||x.k==='tpl'||x.k==='mail'; }).map(function(x){ return { d:(x.k==='in'||x.dir==='in')?'in':'out', t:x.t||'', x:x.text||x.body||'' }; });
+  try{ window.ACUITY.save(l); }catch(e){}
+}
+
+function typingFor(s){ return s.k==='out'||s.k==='tpl'||(s.k==='mail'&&s.dir==='out'); }
+function delayFor(s){
+  var base = s.k==='in' ? 900 : (s.k==='out'||s.k==='tpl') ? 1100+Math.min(1400,(s.text||'').length*8) : s.k==='mail' ? 1400 : s.k==='gap' ? 900 : s.k==='resumen' ? 900 : s.k==='sf' ? 1000 : 700;
+  return base / st.speed;
+}
+function step(){
+  var sc = st.cur; if(!sc) return;
+  if(st.i >= sc.steps.length){ st.run=false; drawCtl(); return; }
+  var s = sc.steps[st.i];
+  var go = function(){
+    var t = $('tp'); if(t) t.remove();
+    paintStep(sc, s); st.i++; drawCtl();
+    if(st.run) st.timer = setTimeout(step, delayFor(s)*0.75);
+  };
+  if(typingFor(s) && s.k!=='mail'){
+    add('<div class="typing" id="tp"><span></span><span></span><span></span></div>');
+    st.timer = setTimeout(go, delayFor(s));
+  } else go();
+}
+function play(){ if(st.live) return; if(st.i >= st.cur.steps.length) restart(); st.run=true; drawCtl(); step(); }
+function pause(){ st.run=false; clearTimeout(st.timer); var t=$('tp'); if(t) t.remove(); drawCtl(); }
+function once(){ pause(); if(st.i < st.cur.steps.length){ var s=st.cur.steps[st.i]; paintStep(st.cur,s); st.i++; } drawCtl(); }
+function restart(){ clearTimeout(st.timer); st.run=false; st.i=0; st.caps={}; chrome(st.cur); renderCap(); drawCtl(); }
+
+function drawCtl(){
+  var c = $('ctl'); if(st.live){ c.innerHTML=''; return; }
+  var fin = st.cur && st.i >= st.cur.steps.length;
+  c.innerHTML = '<button class="btn p" id="b-play">'+(st.run?'Pausar':(st.i===0?'Reproducir escenario':(fin?'Ver de nuevo':'Continuar')))+'</button>'+
+    '<button class="btn" id="b-next" '+(fin?'disabled':'')+'>Siguiente mensaje</button>'+
+    '<button class="btn" id="b-rst">Reiniciar</button>'+
+    '<button class="btn" id="b-spd">Velocidad '+st.speed+'x</button>';
+  $('b-play').onclick = function(){ st.run ? pause() : play(); };
+  $('b-next').onclick = once;
+  $('b-rst').onclick = restart;
+  $('b-spd').onclick = function(){ st.speed = st.speed===1?2:(st.speed===2?4:1); drawCtl(); };
+  $('modo').innerHTML = '<b>Guion de muestra</b> · conversación simulada, sin IA, no es un canal real';
+}
+
+function pick(key){
+  pause(); st.live = null; st.cur = S[key]; st.i=0; st.caps={}; st.run=false;
+  document.querySelectorAll('.esc').forEach(function(b){ b.classList.toggle('on', b.dataset.k===key); });
+  chrome(st.cur); renderCap(); drawCtl();
+  $('capnote').textContent = 'Un dato por mensaje. El puntaje y el responsable se calculan al cerrar.';
+  history.replaceState(null,'', '?e='+key+(qs.get('mock')==='1'?'&mock=1':''));
+}
+
+/* ───────── Escríbele tú ───────── */
+var MINI = [
+  ['nombre','¿Cómo te llamas?'],
+  ['empresa','Gracias. ¿De qué empresa me escribes?'],
+  ['pais','¿Desde qué país y ciudad?'],
+  ['tipo','¿Tu empresa es integrador o partner que diseña e instala redes Wi-Fi, o eres usuario final?'],
+  ['necesidad','Cuéntame de la necesidad técnica: ¿qué producto te interesa, qué tipo de sitio es y de qué tamaño?'],
+  ['plazo','¿Para cuándo lo necesitas?']
+];
+function miniBot(txt){
+  var m = st.mini;
+  if(/precio|cu[aá]nto|cuesta|cotiz|price|how much|quote/i.test(txt)) return 'El precio no lo manejo yo: lo arma el equipo comercial según tu proyecto y tu condición de partner. Puedo dejarte todo listo para que te lo envíen, y también ofrecerte la ficha técnica, una demo o la capacitación ECSE.' + (m.n<MINI.length ? ' '+MINI[m.n][1] : '');
+  if(m.n>0 && m.n<=MINI.length) m.v[MINI[m.n-1][0]] = txt;
+  if(m.n===MINI.length+1) return 'Ya dejé tu caso con el equipo comercial. Gracias.';
+  if(m.n===MINI.length){ m.n++; var u = /usuario final|final user|mi hotel|mi oficina/i.test(m.v.tipo||'') && !/integrador|partner/i.test(m.v.tipo||'');
+    return u ? 'Gracias. Como eres usuario final, te conecto con un partner certificado de tu país. Dejé tu caso con el equipo comercial, que te contactará en el siguiente horario hábil.' : 'Listo. Dejé tu caso con el equipo comercial con un resumen de lo que me contaste. Te escriben en el siguiente horario hábil (lunes a viernes 9:00 a 18:00, hora de Ciudad de México).'; }
+  var q = MINI[m.n][1]; m.n++; return q;
+}
+function liveStart(){
+  pause(); st.cur = null; st.live = true; st.caps={}; st.i=0; st.nUser=0; if(qs.get('mock')!=='1' && CHAT_URL) MOCK=false;
+  st.sesion = 'simwa_' + Math.random().toString(36).slice(2,10);
+  st.mini = { n:0, v:{} };
+  document.querySelectorAll('.esc').forEach(function(b){ b.classList.toggle('on', b.dataset.k==='LIVE'); });
+  stage.classList.remove('wide');
+  scr.innerHTML = '<div class="wh"><div class="av"><img src="./assets/logo-acuity.png" alt="" style="filter:invert(1) hue-rotate(180deg)"></div><div><b>Acuity RF Solutions</b><small>escríbele tú · '+(MOCK?'guion mínimo':'IA en vivo')+'</small></div></div><div class="msgs" id="msgs"></div><form class="inp" id="f"><input id="ti" autocomplete="off" placeholder="Escribe como lo haría tu cliente" aria-label="Mensaje"><button class="send" type="submit" aria-label="Enviar">&#10148;</button></form>';
+  $('kpi').innerHTML=''; $('ctl').innerHTML='';
+  $('modo').innerHTML = MOCK ? '<b>Modo sin IA</b> · respuestas guionadas mínimas (el modo en vivo se conecta con la IA real)' : '<b>IA en vivo</b> · el agente real de la demo; no da precios';
+  $('capnote').textContent = MOCK ? 'En modo en vivo, el resumen llega al CRM.' : 'Demostración: no escribas datos reales.';
+  renderCap();
+  add('<div class="m out">Hola, soy el asistente virtual de Acuity RF, con inteligencia artificial. Te ayudo con las soluciones Ekahau, Metageek y 7SIGNAL, y dejo tu consulta lista para el equipo comercial. ¿Cómo te llamas?<time>ahora</time></div>');
+  if(!MOCK) {} else st.mini.n = 1;
+  $('f').onsubmit = function(ev){ ev.preventDefault(); var v=$('ti').value.trim(); if(!v||st.enVuelo) return; $('ti').value='';
+    add('<div class="m in">'+nl(v)+'<time>ahora &#10003;&#10003;</time></div>');
+    st.nUser++; var it = MINI[(st.mini.n>0?st.mini.n-1:0)]; if(MOCK && it) { setCap(capOf(it[0], v)); }
+    send(v); };
+  history.replaceState(null,'', '?e=LIVE'+(qs.get('mock')==='1'?'&mock=1':''));
+}
+function capOf(f, v){ var o={}; o[f]=v; if(f==='tipo') o.tipo = /integrador|partner/i.test(v)?'Integrador/Partner':'Usuario final'; return o; }
+function send(txt){
+  st.enVuelo = true; add('<div class="typing" id="tp"><span></span><span></span><span></span></div>');
+  var done = function(out, err){ var t=$('tp'); if(t) t.remove(); st.enVuelo=false;
+    add(out ? '<div class="m out">'+nl(out)+'<time>ahora</time></div>' : '<div class="sysm">'+esc(err||'Sin respuesta del agente')+'</div>'); };
+  if(MOCK){ setTimeout(function(){ done(miniBot(txt)); }, 700); return; }
+  var caer = function(motivo){ MOCK = true; st.mini.n = st.nUser;
+    add('<div class="sysm">'+esc(motivo)+' Sigo con el guion de muestra.</div>');
+    $('modo').innerHTML = '<b>Guion de muestra</b> · el agente real no respondió a tiempo';
+    setTimeout(function(){ done(miniBot(txt)); }, 500); };
+  if(typeof window.ACUITY_LIVE_SEND === 'function'){
+    var fin = false;
+    var tmr = setTimeout(function(){ if(fin) return; fin = true; var t=$('tp'); if(t) t.remove(); st.enVuelo=false; caer('El agente tardó más de 30 s.'); }, 30000);
+    window.ACUITY_LIVE_SEND(CHAT_URL, txt, st.sesion).then(function(o){ if(fin) return; fin=true; clearTimeout(tmr); if(o) done(o); else { var t=$('tp'); if(t) t.remove(); st.enVuelo=false; caer('El agente respondió vacío.'); } },
+      function(e){ if(fin) return; fin=true; clearTimeout(tmr); var t=$('tp'); if(t) t.remove(); st.enVuelo=false; caer('No hay conexión con el agente.'); });
+  } else { var t0=$('tp'); if(t0) t0.remove(); st.enVuelo=false; caer('El modo en vivo no está disponible.'); }
+}
+
+/* ───────── Arranque ───────── */
+(function(){
+  var h='';
+  ORDER.forEach(function(k){ var s=S[k]; h += '<button class="esc" data-k="'+k+'"><b><i>'+k+'</i>'+esc(s.titulo)+'</b><span>'+esc(s.sub)+'</span></button>'; });
+  h += '<button class="esc live" data-k="LIVE"><b><i>&#9998;</i>Escríbele tú</b><span>Prueba el agente con tus propias preguntas</span></button>';
+  $('escs').innerHTML = h;
+  document.querySelectorAll('.esc').forEach(function(b){ b.onclick = function(){ b.dataset.k==='LIVE' ? liveStart() : pick(b.dataset.k); }; });
+  var e = (qs.get('e')||'A').toUpperCase();
+  if(e==='LIVE') liveStart(); else pick(S[e]?e:'A');
+  if(qs.get('auto')==='1' && st.cur) play();
+})();
+})();
+</script>
+</body>
+</html>

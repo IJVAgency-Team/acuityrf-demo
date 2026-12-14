@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Circuito de punta a punta · Acuity RF · demo IJV</title>
+<style>
+@font-face{font-family:"Poppins";font-weight:400;src:url(./assets/poppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Poppins";font-weight:700;src:url(./assets/poppins_n7.56758dcf284489feb014a026f3727f2f20a54626.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lato";font-weight:400;src:url(./assets/lato_n4.c3b93d431f0091c8be23185e15c9d1fee1e971c5.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lato";font-weight:700;src:url(./assets/lato_n7.900f219bc7337bc57a7a2151983f0a4a4d9d5dcf.woff2) format("woff2");font-display:swap}
+:root{--navy:#204576;--sky:#4AB5E8;--lime:#BED633;--ink:#1d2733;--mut:#5d6b7a;--line:#dde3ea}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Lato,Arial,sans-serif;color:var(--ink);background:#eef2f6;font-size:15px;line-height:1.45}
+img{max-width:100%;height:auto}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:20px;padding:10px 24px;flex-wrap:wrap}
+.top img{width:92px;display:block}
+.top nav{display:flex;gap:4px;margin-left:12px;flex-wrap:wrap}
+.top nav a{color:#cfe0f3;text-decoration:none;font:400 13px Poppins,sans-serif;padding:8px 12px;border-radius:6px}
+.top nav a.on{background:rgba(255,255,255,.14);color:#fff}
+main{max-width:1400px;margin:0 auto;padding:26px 24px 36px}
+h1{font:700 26px Poppins,sans-serif;margin:0 0 4px;color:var(--navy)}
+.lead{color:var(--mut);margin:0 0 22px;max-width:760px}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:0;align-items:stretch}
+.n{position:relative;background:#fff;border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:8px;padding:14px 12px 14px;margin-right:22px;min-height:230px}
+.n:last-child{margin-right:0}
+.n:not(:last-child)::after{content:"";position:absolute;right:-20px;top:50%;width:18px;height:18px;border-top:3px solid var(--sky);border-right:3px solid var(--sky);transform:translateY(-50%) rotate(45deg);width:12px;height:12px;right:-17px}
+.n .no{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px Poppins,sans-serif;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.n h2{font:700 14px Poppins,sans-serif;margin:0 0 6px}
+.n p{margin:0 0 6px;font-size:13px;color:#34424f}
+.n small{display:block;color:var(--mut);font-size:11.5px;margin-top:6px}
+.n.ia{border-top-color:var(--lime)}.n.ia .no{background:var(--lime);color:var(--navy)}
+.n.sf{border-top-color:#0b6ea8}.n.sf .no{background:#0b6ea8}
+.n.rule{background:#fff9e0;border-color:#ecd98a;border-top-color:#d98a00}.n.rule .no{background:#d98a00}
+.band{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.b{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.b h3{font:700 14px Poppins,sans-serif;margin:0 0 6px;color:var(--navy)}
+.b ul{margin:0;padding-left:18px;font-size:13.5px}
+.cta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.cta a{background:var(--navy);color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;font:700 13px Poppins,sans-serif}
+.cta a.s{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.foot{margin-top:16px;color:var(--mut);font-size:12px}
+@media(max-width:1100px){.flow{grid-template-columns:repeat(2,1fr);gap:22px 0}.n{margin-right:18px;min-height:0}.n:nth-child(2n){margin-right:0}.n::after{display:none!important}.band{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding:18px 14px}h1{font-size:21px}.flow{grid-template-columns:1fr;gap:16px}.n{margin-right:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="./assets/logo-acuity.png" alt="Acuity RF">
+  <nav aria-label="Demo"><a href="/whatsapp">Simulador WhatsApp y correo</a><a href="/crm">Así llega a tu Salesforce</a><a class="on" href="/circuito">Circuito</a><a href="/">Sitio</a></nav>
+</header>
+<main>
+  <h1>Del anuncio a la oportunidad en tu Salesforce</h1>
+  <p class="lead">Cada lead que llega de Meta o por correo se atiende al instante, se califica como integrador o partner, y llega a tu vendedor con el resumen listo. El agente nunca cotiza.</p>
+  <div class="flow">
+    <div class="n"><div class="no">1</div><h2>Anuncio en Meta</h2><p>Anuncio click-to-WhatsApp o enlace a correo. El anuncio de origen viaja con el lead.</p><small>Campaña y anuncio quedan en Salesforce (Campaign).</small></div>
+    <div class="n"><div class="no">2</div><h2>WhatsApp o correo</h2><p>El integrador escribe a cualquier hora. Llega a la misma bandeja del agente.</p><small>Fuera de horario también.</small></div>
+    <div class="n ia"><div class="no">3</div><h2>Agente de IA 24/7</h2><p>Responde en segundos, en español o inglés, y se presenta como asistente virtual.</p><small>Primera respuesta en segundos, no al día siguiente.</small></div>
+    <div class="n ia"><div class="no">4</div><h2>Calificación B2B</h2><p>Un dato por mensaje: nombre, empresa, país, integrador o usuario final, necesidad técnica, tamaño y plazo.</p><small>Usuario final: se deriva a un partner certificado.</small></div>
+    <div class="n rule"><div class="no">5</div><h2>Regla: no cotiza</h2><p>Si piden precio, el agente explica que lo arma el equipo comercial según proyecto y condición de partner. Ofrece ficha, demo o capacitación ECSE.</p><small>Ni rangos ni aproximados.</small></div>
+    <div class="n sf"><div class="no">6</div><h2>Resumen y Salesforce</h2><p>Lead con campos completos, puntaje, owner por país, transcripción y tarea con plazo.</p><small>Se crea Lead; el vendedor lo convierte a Oportunidad.</small></div>
+    <div class="n"><div class="no">7</div><h2>Vendedor y seguimientos</h2><p>El vendedor llega con todo listo. Si el lead se enfría: seguimiento a las 24 h y a las 72 h (plantillas aprobadas por Meta), máximo 3 toques.</p><small>Si responde, el agente retoma.</small></div>
+  </div>
+  <div class="band">
+    <div class="b"><h3>Lo que se queda en tu equipo</h3><ul><li>Precios, cotizaciones y condiciones de partner</li><li>La llamada y la relación con el integrador</li><li>Tu Salesforce como única fuente de verdad</li></ul></div>
+    <div class="b"><h3>Lo que hace el agente</h3><ul><li>Atender 24/7, fuera de horario incluido</li><li>Filtrar curiosos y usuarios finales</li><li>Entregar el lead calificado y con resumen</li></ul></div>
+    <div class="b"><h3>Para validar con ustedes</h3><ul><li>Edición de Salesforce y acceso a la API</li><li>Número de WhatsApp y canal de correo</li><li>Horario y reparto por país del equipo</li></ul></div>
+  </div>
+  <div class="cta"><a href="/whatsapp">Ver el simulador</a><a class="s" href="/crm">Ver cómo llega a Salesforce</a></div>
+  <p class="foot">Demostración preparada por IJV Agency. Vista ilustrativa: en producción el lead se crea dentro de tu Salesforce.</p>
+</main>
+</body>
+</html>
